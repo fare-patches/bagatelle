@@ -2,4 +2,4 @@ GXI ?= gxi
 
 .PHONY: test
 test:
-	$(GXI) -L ./bagatelle.ss test.ss
+	GERBIL_LOADPATH="$(CURDIR)" $(GXI) -e '(import "test.ss")'

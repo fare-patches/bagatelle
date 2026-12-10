@@ -3,7 +3,8 @@
 Baby steps towards TUNES. The first experiment evaluates the unary lambda
 calculus with lexical scope and left-to-right call-by-value application.
 
-Use Gerbil from the `v0.19-staging` branch. Run `make test` or start
+Use Gerbil from the `v0.19-staging` branch. Run `make test` to execute the
+`:std/test` suite in a fresh `gxi` process. For interactive use, start
 `gxi -L ./bagatelle.ss` and try this at the REPL.
 
 ```scheme
