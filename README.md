@@ -9,9 +9,9 @@ Use Gerbil from the `v0.19-staging` branch. Run `make test` to execute the
 
 ```scheme
 (def expr '((lambda (x) x) (lambda (y) y)))
-(closure-parameter (interpret expr))   ; y
+(Closure-parameter (interpret expr))   ; y
 (def s (step (initial expr)))
-(state-control s)                     ; (lambda (x) x)
+(State-control s)                     ; (lambda (x) x)
 (run s)                               ; the identity closure
 ```
 
@@ -21,8 +21,8 @@ The interpreter checks forms as it reaches them, so errors in unused
 lambda bodies can remain latent.
 
 Each state contains control, a symbol-keyed association list and a
-continuation. A closure saves its defining environment. An argument
-frame saves the caller's environment while the operator runs. An invoke
+continuation. A closure saves its defining environment. An `Argument`
+frame saves the caller's environment while the operator runs. An `Invoke`
 frame holds the resulting closure while the operand runs. Entering the
 body consumes that frame and extends the saved lexical environment.
 
