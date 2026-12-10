@@ -3,6 +3,9 @@
 Baby steps towards TUNES. The first experiment evaluates the unary lambda
 calculus with lexical scope and left-to-right call-by-value application.
 
+[Design and implementation plan](DESIGN.md) explains how this interpreter
+fits into the experiment in orthogonal persistence.
+
 Use Gerbil from the `v0.19-staging` branch. Run `make test` to execute the
 `:std/test` suite in a fresh `gxi` process. For interactive use, start
 `gxi -L ./bagatelle.ss` and try this at the REPL.
