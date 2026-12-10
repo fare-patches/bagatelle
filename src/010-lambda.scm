@@ -11,7 +11,16 @@
 
 (defstruct closure (parameter body env) transparent: #t)
 (defstruct state (control env kont) transparent: #t)
+
+;; The two continuation frames for an application (f a).
+;; While evaluating f, remember the unevaluated a and the caller's environment.
+;; Once f yields a closure, replace this frame with an invoke frame and
+;; evaluate a in the saved caller's environment.
 (defstruct argument (operand env) transparent: #t)
+
+;; While evaluating a, remember the closure obtained from f. Once a yields
+;; a value, pop this frame and enter the body in the closure's environment
+;; extended with the parameter bound to that value.
 (defstruct invoke (operator) transparent: #t)
 
 ;; Environments are alists, nearest binder first.
