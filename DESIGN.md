@@ -1,9 +1,19 @@
 # Bagatelle — baby steps towards TUNES
 
-What would it take to suspend a simulation on an AArch64 laptop and resume
-it a few months later on an x86-64 server, with the rest of the run
-benefiting from compiler optimizations that didn't exist when the simulation
-began? What would its clients have to know about the move?
+Imagine you're running a long simulation on your x86-64 desktop as part
+of a research project. Personal affairs call you away, so you leave the
+simulation running. When you return a few months later, you move it to
+your new AArch64 laptop without interrupting the run.
+
+On the laptop, the simulation takes advantage of the latest compiler
+optimizations. Perhaps the compiler can now run part of the simulation
+on the GPU or NPU, something it couldn't do when you started the experiment.
+Meanwhile, the simulation stays connected to the services it was using.
+Its cryptographic protocols, graphical user interface and storage backends
+have all been upgraded transparently to the running application.
+
+What would it take to make that move? What would the simulation's clients
+have to know about it?
 
 We want the clients' existing references to keep designating the same
 process. We want to preserve its work, including the effects it has already
