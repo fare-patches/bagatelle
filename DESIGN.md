@@ -2,8 +2,13 @@
 
 Imagine you're running a long simulation on your x86-64 desktop as part
 of a research project. Personal affairs call you away, so you leave the
-simulation running. When you return a few months later, you move it to
-your new AArch64 laptop without interrupting the run.
+simulation running. While you're away, someone pulls the plug on your
+desktop. No big deal. When the power comes back, the simulation resumes
+exactly where it left off. You and the other developers put exactly zero
+effort into saving, restoring or checkpointing the simulation.
+
+When you return a few months later, you move the running simulation to
+your new AArch64 laptop without interrupting it.
 
 On the laptop, the simulation takes advantage of the latest compiler
 optimizations. Perhaps the compiler can now run part of the simulation
