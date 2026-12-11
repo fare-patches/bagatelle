@@ -1,8 +1,9 @@
 # Bagatelle — baby steps towards TUNES
 
-What would it take to stop a running compiler on an AArch64 laptop, keep it
-on disk for a year, then resume it on an x86-64 server, halfway through
-compiling itself? What would its clients have to know about the move?
+What would it take to suspend a simulation on an AArch64 laptop and resume
+it a few months later on an x86-64 server, with the rest of the run
+benefiting from compiler optimizations that didn't exist when the simulation
+began? What would its clients have to know about the move?
 
 We want the clients' existing references to keep designating the same
 process. We want to preserve its work, including the effects it has already
@@ -10,10 +11,36 @@ had on the world. We also want the freedom to change its implementation
 while it runs. Which changes a client can detect depends on what that
 client has the authority to observe.
 
-**Orthogonal persistence** means that being a closure, a continuation, a
-compiler pass or a running computation should pose no special obstacle to
-surviving a restart. The compiler is one of the first substantial programs
-we want to persist. Ordinary programs must have access to the same facilities.
+Suppose we interrupt the simulation in the middle of a machine instruction
+sequence implementing a procedure call. Where are we in the simulation's
+source language? What remains to be done? We may have to let the machine
+take more steps before those questions have answers. Can we always
+get there without further interaction with the outside world?
+
+For TUNES, we want this [observability](#observation-and-migration) at
+every level of the tower, wherever we interrupt the computation.
+
+A debugger can show us the resulting source-level state. A different
+implementation of the same language can pick up the computation there.
+We might switch from native code to an interpreter to inspect
+one iteration, then switch back. We might also put the state away
+and resume it later.
+
+**Orthogonal persistence** is one application. As `gerbil-persist` puts it,
+
+> _Orthogonal Persistence_: You bind variable `foo` to 42 at your REPL, but then
+> some “youths” steal your laptop while orcs raze your datacenter to the ground.
+> So you move to a safer place, get a new laptop, and enter your passphrase in it;
+> the system downloads encrypted backups from redundant datacenters on multiple
+> other continents; after a few minutes, your interface is restored to the
+> same state it was in when you left it, and variable `foo` is still bound to 42.
+> Yet not one single instruction in any of your applications ever had
+> to even mention anything about storage and retrieval.
+
+What if the orcs arrive while the compiler is compiling itself?
+Observability lets us identify the pending work as well as the bindings.
+The persistence service must have saved that state somewhere the orcs
+couldn't reach, and the new implementation must be able to resume it.
 
 This is a plan for an experiment. [The starting point](#the-starting-point)
 describes 0.0.1. The rest describes design constraints, proposed experiments
@@ -214,6 +241,12 @@ processes under their existing identities. A copy for study or a template
 for fresh processes must not duplicate that authority. External peers may
 have changed or disappeared during suspension. Their protocols determine
 what can be restored or must be renegotiated.
+
+Suppose the simulation sends results to a collaborator whose server has
+since upgraded its cryptographic protocol. Can the simulation establish
+a fresh authenticated connection to the same peer? If it was waiting for
+an acknowledgment when suspended, how can it tell which results the peer
+already accepted?
 
 ### Persistence and memory
 
