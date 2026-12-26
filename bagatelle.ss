@@ -1,2 +1,5 @@
 (export #t)
 (include "src/010-lambda.scm")
+(include "src/020-nanopass.scm")
+(include "src/030-let.scm")
+(include "src/040-free-variables.scm")
